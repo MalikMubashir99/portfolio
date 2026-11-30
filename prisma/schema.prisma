@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Experience {
+  id       Int      @id @default(autoincrement())
+  role     String
+  company  String
+  period   String
+  location String
+  points   String[]
+  order    Int      @default(0)
+}
+
+model Project {
+  id         Int      @id @default(autoincrement())
+  title      String
+  summary    String
+  period     String
+  stack      String[]
+  highlights String[]
+  url        String?
+  order      Int      @default(0)
+}
+
+model SkillGroup {
+  id    Int      @id @default(autoincrement())
+  name  String
+  items String[]
+  order Int      @default(0)
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String   @default("")
+  body      String
+  createdAt DateTime @default(now())
+}
