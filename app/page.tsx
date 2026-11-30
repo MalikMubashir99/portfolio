@@ -74,19 +74,6 @@ export default async function Home() {
               <a className="btn ghost" href="#contact">Get in touch</a>
             </div>
           </div>
-
-          <figure className="api glass" data-tilt aria-label="Profile as an API response">
-            <figcaption><span className="get">GET</span> /api/mubashir <span className="ok">200 OK</span></figcaption>
-            <pre>
-              <span className="ln" style={{ ["--i" as string]: 0 }}>{"{"}</span>
-              {json.map(([k, v], i) => (
-                <span className="ln" key={k} style={{ ["--i" as string]: i + 1 }}>
-                  {"  "}<span className="k">"{k}"</span>: <span className="v">{v}</span>{i < json.length - 1 ? "," : ""}
-                </span>
-              ))}
-              <span className="ln" style={{ ["--i" as string]: json.length + 1 }}>{"}"}</span>
-            </pre>
-          </figure>
         </section>
 
         <div className="marquee" aria-hidden="true">
